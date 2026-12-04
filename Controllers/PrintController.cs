@@ -77,7 +77,7 @@ namespace MiProyecto.Controllers
                 // ============================================================
                 // 📌 2. DETECCIÓN DEL TIPO DE DOCUMENTO
                 // ============================================================
-                string tipo = ticketData?.Documento?.TipoFactura?.Trim() ?? "";
+                string tipo = ticketData.Documento?.TipoFactura?.Trim() ?? "";
                 string ticket;
 
                 if (tipo == "CIERRE")
@@ -88,7 +88,19 @@ namespace MiProyecto.Controllers
                 // ============================================================
                 // 📌 3. GENERACIÓN DEL QR
                 // ============================================================
-                Bitmap qrImage = GenerarQR(ticketData.Documento?.Numero ?? "");
+                // ✅ Si el JSON trae "qr_content" (Laravel), lo usa.
+                // ✅ Si no viene (Python/PHP), usa el número del documento (comportamiento actual).
+                // Bitmap qrImage = GenerarQR(ticketData.Documento?.Numero ?? "");
+                string contenidoQr;
+                if (!string.IsNullOrWhiteSpace(ticketData.QrContent))
+                {
+                    contenidoQr = ticketData.QrContent;
+                }
+                else
+                {
+                    contenidoQr = ticketData.Documento?.Numero ?? "";
+                }
+                Bitmap qrImage = GenerarQR(contenidoQr);
 
                 // ============================================================
                 // 📌 4. SELECCIÓN DE IMPRESORA (Busca "POS-80C" por defecto)
@@ -113,6 +125,13 @@ namespace MiProyecto.Controllers
                 {
                     if (e.Graphics == null) return;
                     using var font = new Font("Consolas", 10, FontStyle.Regular);
+
+                    // ✅ Calcular el alto del texto + QR + hash
+                    float altoTexto = e.Graphics.MeasureString(ticket, font).Height + 10;
+                    float altoQr = 120 + 10;
+                    float altoHash = string.IsNullOrWhiteSpace(ticketData.Hash) ? 0 : 40; 
+                    e.PageSettings.PaperSize = new PaperSize("Ticket", 300, (int)(altoTexto + altoQr + altoHash)); // 300 es el ancho estándar
+
                     float y = 0;
 
                     // Dibujar el cuerpo del ticket
@@ -159,7 +178,8 @@ namespace MiProyecto.Controllers
         {
             contenido ??= "";
             var qrGenerator = new QRCodeGenerator();
-            var qrData = qrGenerator.CreateQrCode(contenido, QRCodeGenerator.ECCLevel.Q);
+            // var qrData = qrGenerator.CreateQrCode(contenido, QRCodeGenerator.ECCLevel.Q);
+            var qrData = qrGenerator.CreateQrCode(contenido, QRCodeGenerator.ECCLevel.M);
             var qrCode = new BitmapByteQRCode(qrData);
             byte[] qrBytes = qrCode.GetGraphic(5);
 

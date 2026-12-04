@@ -15,6 +15,9 @@ y este proyecto se adhiere al [Versionado Semántico](https://semver.org/lang/es
 - Apertura automática del cajón de dinero
 - Múltiples copias configurables
 
+### 🔧 Cambiado
+- Actualizado el proyecto a .NET 11.0 y sus paquetes de ASP.NET Core y Windows Services
+
 ---
 
 ## [1.0.0] - 2026-10-02

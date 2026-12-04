@@ -36,9 +36,9 @@ namespace MiProyecto.Helpers
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi)]
         public class DOCINFOA
         {
-            [MarshalAs(UnmanagedType.LPStr)] public string pDocName;
-            [MarshalAs(UnmanagedType.LPStr)] public string pOutputFile;
-            [MarshalAs(UnmanagedType.LPStr)] public string pDataType;
+            [MarshalAs(UnmanagedType.LPStr)] public string pDocName = string.Empty;
+            [MarshalAs(UnmanagedType.LPStr)] public string? pOutputFile;
+            [MarshalAs(UnmanagedType.LPStr)] public string pDataType = string.Empty;
         }
 
         // DLL de Windows que maneja la cola de impresión
@@ -182,7 +182,7 @@ namespace MiProyecto.Helpers
         /// Si la encuentra, devuelve el nombre exacto como está en Windows.
         /// Si no la encuentra, devuelve null.
         /// </summary>
-        public static string BuscarImpresora(string nombreBuscado)
+        public static string? BuscarImpresora(string nombreBuscado)
         {
             if (string.IsNullOrWhiteSpace(nombreBuscado))
                 return null;

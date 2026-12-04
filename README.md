@@ -8,7 +8,7 @@ markdown
 >
 > Servicio Windows que expone endpoints HTTP para imprimir tickets de venta, apertura y cierre de caja desde cualquier aplicación (Django, Node.js, etc.)
 
-[![.NET](https://img.shields.io/badge/.NET-8.0-purple.svg)](https://dotnet.microsoft.com/)
+[![.NET](https://img.shields.io/badge/.NET-11.0-purple.svg)](https://dotnet.microsoft.com/)
 [![Windows](https://img.shields.io/badge/Windows-Service-blue.svg)]()
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/FIDELTORRES/EscPos-80c.svg?style=social)](https://github.com/FIDELTORRES/EscPos-80c/stargazers)
@@ -36,7 +36,7 @@ markdown
 
 ## 📋 Descripción
 
-`EscPos-80c` es un **servicio Windows** desarrollado en **.NET 8** que actúa como puente entre tu sistema de ventas (POS) y la impresora térmica **POS-80C** (o cualquier impresora compatible con ESC/POS).
+`EscPos-80c` es un **servicio Windows** desarrollado en **.NET 11** que actúa como puente entre tu sistema de ventas (POS) y la impresora térmica **POS-80C** (o cualquier impresora compatible con ESC/POS).
 
 ### ❌ Problema que resuelve
 
@@ -122,7 +122,7 @@ text
 -------------------------------------------------------------------------------------------------------------------------
 | Software                             | Versión      | Descarga                                                        |
 |--------------------------------------|--------------|-----------------------------------------------------------------|
-| **.NET SDK**                         | 8.0.x        | [Descargar](https://dotnet.microsoft.com/download/dotnet/8.0)   |
+| **.NET SDK**                         | 11.0.x       | [Descargar](https://dotnet.microsoft.com/download/dotnet/11.0)  |
 | **Visual Studio** (recomendado)      | 2022 v17.8+  | [Descargar](https://visualstudio.microsoft.com/)                |
 | **Visual Studio Code** (alternativa) | Última       | [Descargar](https://code.visualstudio.com/)                     |
 | **Git**                              | Última       | [Descargar](https://git-scm.com/)                               |
@@ -141,7 +141,7 @@ No requiere instalar .NET en la máquina destino.
 dotnet publish -c Release -r win-x64 --self-contained
 Opción B — Framework-dependent:
 
-Requiere instalar .NET Desktop Runtime 8.0 (x64):
+Requiere instalar .NET Desktop Runtime 11.0 (x64):
 Descargar
 
 bash
@@ -149,9 +149,9 @@ dotnet publish -c Release -r win-x64
 📚 Paquetes NuGet
 Paquete	Versión	Propósito
 QRCoder	1.4.3+	Generación de códigos QR
-Microsoft.Extensions.Hosting.WindowsServices	8.0.0+	Ejecutar como Servicio Windows
-System.Drawing.Common	8.0.0+	Impresión (solo Windows)
-System.Text.Json	8.0.0+	Serialización JSON
+Microsoft.Extensions.Hosting.WindowsServices	11.0.0+	Ejecutar como Servicio Windows
+System.Drawing.Common	11.0.0+	Impresión (solo Windows)
+System.Text.Json	Incluido en .NET 11	Serialización JSON
 Se instalan automáticamente al compilar:
 
 bash
@@ -644,7 +644,7 @@ Guía paso a paso para instalar y configurar el servicio `EscPos-80c` en Windows
 Antes de empezar, asegúrate de tener:
 
 - ✅ Windows 10/11 o Windows Server 2019+
-- ✅ .NET SDK 8.0 (para compilar)
+- ✅ .NET SDK 11.0 (para compilar)
 - ✅ Visual Studio 2022 (o VS Code)
 - ✅ Impresora POS-80C (o compatible)
 - ✅ Driver de la impresora instalado
@@ -655,7 +655,7 @@ Antes de empezar, asegúrate de tener:
 
 ```bash
 dotnet --version
-Debe mostrar: 8.0.xxx
+Debe mostrar: 11.0.xxx
 
 Si no lo tienes, descárgalo aquí.
 
@@ -739,14 +739,14 @@ dotnet publish -c Release -r win-x64 --self-contained
 Los archivos compilados quedan en:
 
 text
-bin\Release\net8.0\win-x64\publish\
+bin\Release\net11.0-windows\win-x64\publish\
 Paso 2: Copiar al directorio del servicio
 powershell
 # Crear carpeta destino
 mkdir C:\Servicios\publish
 
 # Copiar archivos
-Copy-Item -Path "bin\Release\net8.0\win-x64\publish\*" `
+Copy-Item -Path "bin\Release\net11.0-windows\win-x64\publish\*" `
           -Destination "C:\Servicios\publish\" `
           -Recurse -Force
 Paso 3: Detener y eliminar servicio existente (si lo hay)
@@ -881,7 +881,7 @@ Get-EventLog -LogName Application -Source "ServicioImpresion" -Newest 50
 Causas comunes:
 
 Causa	Solución
-Falta .NET Runtime	Instalar .NET Desktop Runtime 8.0
+Falta .NET Runtime	Instalar .NET Desktop Runtime 11.0
 Puerto ocupado	Cambiar puerto en appsettings.json
 Ruta incorrecta	Verificar binPath del servicio
 Permisos insuficientes	Ejecutar como Administrador

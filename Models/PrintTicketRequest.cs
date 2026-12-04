@@ -64,6 +64,9 @@ namespace MiProyecto.Models
         [JsonPropertyName("hash")]
         public string Hash { get; set; } = "";
 
+        [JsonPropertyName("qr_content")]
+        public string? QrContent { get; set; }
+        
         [System.Text.Json.Serialization.JsonPropertyName("impresion")]
         public ImpresionInfo? Impresion { get; set; }
 

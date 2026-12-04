@@ -362,7 +362,7 @@ namespace MiProyecto.Controllers
             {
                 p.Linea(EscPosBuilder.FormatoFila(
                     "Exonerado:",
-                    EscPosBuilder.FormatoMonto(r.Resumen.TotalExonerado),
+                    EscPosBuilder.FormatoMonto(r.Resumen?.TotalExonerado ?? 0m),
                     ANCHO));
             }
 
@@ -370,7 +370,7 @@ namespace MiProyecto.Controllers
             {
                 p.Linea(EscPosBuilder.FormatoFila(
                     "Inafecto:",
-                    EscPosBuilder.FormatoMonto(r.Resumen.TotalInafecto),
+                    EscPosBuilder.FormatoMonto(r.Resumen?.TotalInafecto ?? 0m),
                     ANCHO));
             }
 
@@ -378,7 +378,7 @@ namespace MiProyecto.Controllers
             {
                 p.Linea(EscPosBuilder.FormatoFila(
                     "ICBPER:",
-                    EscPosBuilder.FormatoMonto(r.Resumen.TotalIcbper),
+                    EscPosBuilder.FormatoMonto(r.Resumen?.TotalIcbper ?? 0m),
                     ANCHO));
             }
 
